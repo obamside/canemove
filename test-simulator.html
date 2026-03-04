@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vehicle Movement - CaneMove</title>
+    <!-- Load the real simulator -->
+    <script src="js/vehicle-simulator.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        #canvas {
+            width: 600px;
+            height: 400px;
+            border: 2px solid #ccc;
+            position: relative;
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+
+        #truck {
+            position: absolute;
+            font-size: 40px;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            transition: all 1s linear, transform 0.3s ease;
+        }
+
+        .marker {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: red;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Vehicle Simulator Test</h1>
+    <p>Visualizing bearing and movement.</p>
+
+    <div id="canvas">
+        <div id="truck">🚛</div>
+        <!-- Markers -->
+        <div class="marker" style="left: 50px; top: 300px;"></div> <!-- Start -->
+        <div class="marker" style="left: 500px; top: 50px;"></div> <!-- End -->
+    </div>
+
+    <div id="info"></div>
+
+    <script>
+        const truck = document.getElementById('truck');
+        const info = document.getElementById('info');
+
+        // Map coordinates to pixels for demo
+        function mapToPixel(lat, lng) {
+            // Simple linear mapping for demo
+            // Lat: -0.5 -> 300px, -0.4 -> 50px
+            // Lng: 34.5 -> 50px, 34.6 -> 500px
+            const y = 300 - (lat - (-0.5)) * 2500;
+            const x = 50 + (lng - 34.5) * 4500;
+            return { x, y };
+        }
+
+        const start = { lat: -0.5, lng: 34.5 };
+        const end = { lat: -0.4, lng: 34.6 };
+
+        console.log('🧪 Starting Simulation...');
+
+        // Initial pos
+        const startPix = mapToPixel(start.lat, start.lng);
+        truck.style.left = startPix.x + 'px';
+        truck.style.top = startPix.y + 'px';
+
+        VehicleSimulator.startSimulation(
+            'test_move',
+            start,
+            end,
+            (pos, progress) => {
+                const pix = mapToPixel(pos.lat, pos.lng);
+                truck.style.left = pix.x + 'px';
+                truck.style.top = pix.y + 'px';
+
+                // Rotate
+                // Default truck faces left. Bearing 0 is Up.
+                // We need:
+                // Bearing 0 -> Rotate 90
+                // Bearing 90 -> Rotate 180
+                const rot = (pos.bearing || 0) + 90;
+                truck.style.transform = `rotate(${rot}deg)`;
+
+                info.innerHTML = `Progress: ${Math.round(progress * 100)}% <br> Bearing: ${Math.round(pos.bearing)}°`;
+            },
+            () => {
+                info.innerHTML += '<br>✅ Destination Reached!';
+            },
+            10000 // 10 seconds
+        );
+    </script>
+</body>
+
+</html>

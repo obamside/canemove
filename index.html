@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaneMove - Sugarcane Transportation Kenya</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- Logo and Header -->
+        <div class="login-header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>CaneMove</h1>
+            </div>
+            <p class="tagline">Connecting Farmers with Drivers Across Kenya</p>
+        </div>
+
+        <!-- Login Form Card -->
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Select your role and login to continue</p>
+
+            <!-- Role Selection Tabs -->
+            <div class="role-tabs">
+                <button class="role-tab active" data-role="farmer">
+                    Farmer
+                </button>
+                <button class="role-tab" data-role="driver">
+                    Driver
+                </button>
+                <button class="role-tab" data-role="company">
+                    Company
+                </button>
+                <button class="role-tab" data-role="admin">
+                    Admin
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <!-- Error message display -->
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <!-- Forgot Password Link -->
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <a href="#" style="color: #545454; text-decoration: none; font-size: 14px; font-weight: 500;">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="btn-primary btn-large">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Quick Access Credentials -->
+            <div class="credentials-box">
+                <h4>🔑 Quick Access (click to fill)</h4>
+                <div class="cred-item" data-email="farmer@test.com" data-role="farmer">
+                    <span></span>
+                    <span><strong>Farmer:</strong> farmer@test.com / password</span>
+                </div>
+                <div class="cred-item" data-email="driver@test.com" data-role="driver">
+                    <span></span>
+                    <span><strong>Driver:</strong> driver@test.com / password</span>
+                </div>
+                <div class="cred-item" data-email="company@test.com" data-role="company">
+                    <span></span>
+                    <span><strong>Company:</strong> company@test.com / password</span>
+                </div>
+                <div class="cred-item" data-email="admin@test.com" data-role="admin">
+                    <span></span>
+                    <span><strong>Admin:</strong> admin@test.com / password</span>
+                </div>
+            </div>
+
+            <!-- Sign Up Link -->
+            <div style="text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid #E2E2E2;">
+                <p style="color: #545454; font-size: 14px;">
+                    Don't have an account?
+                    <a href="signup.html" style="color: #000000; font-weight: 700; text-decoration: none;">
+                        Sign up
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p>&copy; 2026 CaneMove Kenya. Empowering Sugarcane Farmers.</p>
+        </div>
+    </div>
+
+    <!-- Load our JavaScript files -->
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>
